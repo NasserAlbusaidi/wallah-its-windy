@@ -172,6 +172,8 @@ import {
 // B, self-sourcing) only if createRenderer is absent. The track and selected
 // diagnostic flow render from FrameState.storm.
 import * as renderModule from './render';
+import { StormView } from './render/storm-view';
+import { stormViewScene } from './storm-view-scene';
 import type { CloudTape } from './render/cloud-memory';
 
 // --- Time constants ---------------------------------------------------------
@@ -643,6 +645,34 @@ let probeTouch: {
 } | null = null;
 let lastRenderedViewKey = '';
 
+// --- 3D storm view (presentation-only; own canvas and WebGL2 context) --------
+const stormViewEl = <T extends HTMLElement>(id: string): T =>
+  must(document.getElementById(id), `#${id}`) as T;
+const stormViewOpen = stormViewEl<HTMLButtonElement>('storm-view-open');
+const stormView = new StormView({
+  section: stormViewEl('storm-view'),
+  canvas: stormViewEl<HTMLCanvasElement>('storm-view-canvas'),
+  caption: stormViewEl('storm-view-caption'),
+  message: stormViewEl('storm-view-message'),
+  close: stormViewEl<HTMLButtonElement>('storm-view-close'),
+  presets: {
+    orbit: stormViewEl<HTMLButtonElement>('storm-view-orbit'),
+    overhead: stormViewEl<HTMLButtonElement>('storm-view-overhead'),
+    eye: stormViewEl<HTMLButtonElement>('storm-view-eye'),
+  },
+  opener: stormViewOpen,
+});
+
+function isCompactLayout(): boolean {
+  return document.documentElement.dataset.compact === 'true';
+}
+
+function toggleStormView(): void {
+  if (stormView.isOpen) stormView.close();
+  else if (!stormViewOpen.disabled) stormView.open(isCompactLayout());
+}
+stormViewOpen.addEventListener('click', toggleStormView);
+
 // Dev-only deterministic camera for headless visual QA (?camera=cx,cy,zoom).
 // A SEARCH param, never a hash key — the frozen URL-hash contract is not
 // touched — and the whole branch is dead-stripped from production builds.
@@ -976,6 +1006,7 @@ async function loadAll(): Promise<void> {
       ? contextCandidate
       : null;
   if (!contextTerrainBin) ui.notifyContextError();
+  stormView.setTerrain(mergedTerrainBin, contextTerrainBin);
   ui.setLandMask(findLandMask(mergedTerrainBin));
   impact.setLandMask(findLandMask(mergedTerrainBin));
   impact.setRegions(bins.get('regions') ?? null, parsedRegionNames);
@@ -2906,6 +2937,17 @@ window.addEventListener('keydown', (e) => {
   ) {
     return;
   }
+  const plainKey = !e.ctrlKey && !e.metaKey && !e.altKey;
+  if (stormView.isOpen && e.code !== 'Space') {
+    // The map is covered, so its layer and camera keys belong to the 3D view.
+    if (plainKey && stormView.handleKey(e.code)) e.preventDefault();
+    return;
+  }
+  if (plainKey && e.code === 'KeyV') {
+    e.preventDefault();
+    toggleStormView();
+    return;
+  }
   const digitIndex = layerIndexForDigitCode(e.code);
   if (digitIndex !== null) {
     const index = digitIndex;
@@ -2925,7 +2967,7 @@ window.addEventListener('keydown', (e) => {
   // Camera keys: arrows pan, +/- zoom about the centre, h/Home = full domain.
   // Modified keys stay the browser's (Ctrl+/- page zoom is an a11y feature;
   // Alt+arrows is history navigation).
-  if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+  if (plainKey) {
     if (applyCameraCommand(e.code)) {
       e.preventDefault();
       return;
@@ -3278,6 +3320,23 @@ function render(alpha: number, nowMs: number, hydroDeltaH: number): void {
     ensemble: ensembleBoardSummary,
     ensembleMembersShown,
   });
+
+  // The map keeps drawing underneath: its rain and flood layers accumulate.
+  const showStorm = storm !== null && (storm.alive || session.replayMode);
+  stormView.setAvailable(showStorm);
+  if (stormView.isOpen) {
+    stormView.draw(
+      showStorm
+        ? {
+            scene: stormViewScene({ storm, previous: prev, alpha, reducedMotion: prefersReducedMotion }),
+            label: currentRunName?.name ?? activeScenario?.label ?? currentRunLabel,
+            vKt: storm.vKt,
+            compact: isCompactLayout(),
+          }
+        : null,
+      nowMs,
+    );
+  }
 }
 
 /** Wind at the recorded landfall frame, cached per landfall (stormAt is O(n)). */

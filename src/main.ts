@@ -2929,6 +2929,12 @@ window.addEventListener('keydown', (e) => {
   // A focused widget already consumed this key (e.g. the sparkline scrubber
   // preventDefaults its arrows) — don't ALSO drive the camera or transport.
   if (e.defaultPrevented) return;
+  // Escape leaves the 3D view even while the timeline's own controls hold focus.
+  if (e.code === 'Escape' && stormView.isOpen) {
+    e.preventDefault();
+    stormView.close();
+    return;
+  }
   const t = e.target as HTMLElement | null;
   if (
     t instanceof HTMLSelectElement ||

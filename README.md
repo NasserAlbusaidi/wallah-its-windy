@@ -85,6 +85,13 @@ npm run profile:ensemble # 20/40/80-member steady-state benchmark
   analysis, climatology, or fallback fields and always labels vortex wind and
   rain as simulated. Rain is withheld while scrubbing replay because the ledger
   is live-run state, not a stored historical analysis.
+- Press **3D** beside the zoom buttons (or V) for a simulated close-up of the
+  storm. Drag or use arrow keys to turn, wheel/pinch or −/+ to zoom, and switch
+  between side, above, and in-the-eye cameras (76 kt or stronger). Playback and
+  replay keep working; Escape returns to the map. Eyewall radius, wind, size,
+  organization, shear and tilt come from the model storm. Cloud shapes and
+  daylight are illustrative, heights are drawn ×3, and nothing feeds back into
+  the simulation.
 - Eight coastal-city markers open exact current/run impact readings. A marker
   glows amber only while the same Holland profile used by the impact report
   puts that city at or above 34 kt.

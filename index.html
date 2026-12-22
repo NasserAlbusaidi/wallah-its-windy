@@ -57,6 +57,27 @@
           </dl>
           <p id="point-probe-source">—</p>
         </aside>
+
+        <!-- 3D close-up of the simulated storm. Presentation only; it covers the
+             map frame and keeps its own WebGL2 context. -->
+        <section id="storm-view" aria-label="Simulated 3D storm view" hidden>
+          <canvas
+            id="storm-view-canvas"
+            tabindex="0"
+            role="img"
+            aria-label="Simulated storm clouds in 3D. Drag or use arrow keys to turn, plus and minus to zoom."
+          ></canvas>
+          <p id="storm-view-message" role="status" hidden></p>
+          <div id="storm-view-bar">
+            <p id="storm-view-caption"></p>
+            <div id="storm-view-controls" role="group" aria-label="3D camera">
+              <button id="storm-view-orbit" type="button" aria-pressed="true">Side</button>
+              <button id="storm-view-overhead" type="button" aria-pressed="false">Above</button>
+              <button id="storm-view-eye" type="button" aria-pressed="false" title="Needs a storm of 76 kt or more" disabled>In the eye</button>
+              <button id="storm-view-close" type="button" aria-label="Close the 3D storm view" title="Back to the map (Esc)">Map</button>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- thin cyan loading line -->
@@ -595,6 +616,7 @@
           <button id="map-zoom-out" type="button" aria-label="Zoom map out" title="Zoom out (−)">−</button>
           <button id="map-home" type="button" aria-label="Show regional map" title="Regional view (Home)">⌂</button>
           <button id="map-zoom-in" type="button" aria-label="Zoom map in" title="Zoom in (+)">+</button>
+          <button id="storm-view-open" type="button" aria-label="Open the simulated 3D storm view" title="3D storm view (V)" disabled>3D</button>
         </nav>
       </div>
 
@@ -673,6 +695,16 @@
             terrain adds an upslope rainfall component. The RMW climatology is an
             Atlantic-derived proxy, explicitly bounded for this North Indian
             Ocean sandbox.
+          </p>
+        </section>
+        <section>
+          <h3>3D storm view</h3>
+          <p>
+            A picture of the simulated storm, not a cloud simulation. Eyewall
+            radius, wind, storm size, organization, shear and tilt come from the
+            model. Cloud heights, spiral bands, billows and daylight are
+            illustrative, and heights are drawn at three times their true scale.
+            Nothing in this view feeds the track, intensity, rain or impacts.
           </p>
         </section>
         <section>

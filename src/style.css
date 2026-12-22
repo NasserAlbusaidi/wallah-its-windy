@@ -2978,6 +2978,175 @@ html[data-compact='true'] .ghost-label:not(.active) {
   font-size: 14px;
 }
 
+#app #map-navigation #storm-view-open {
+  width: 38px;
+  font-size: 12px;
+}
+
+#app #map-navigation #storm-view-open[aria-pressed='true'] {
+  color: var(--ui-accent);
+}
+
+#app #map-navigation #storm-view-open:disabled {
+  color: var(--text-dim);
+  cursor: default;
+}
+
+/* 3D storm view: covers the map frame, below the instrument chrome. */
+#storm-view {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  background: var(--ocean-deep);
+}
+
+#storm-view[hidden] {
+  display: none;
+}
+
+/* Map tools and boards describe the covered map. The masthead, the "not
+   official guidance" chip, product identity and the timeline all stay. */
+#app:has(#storm-view:not([hidden]))
+  :is(
+    #month-picker,
+    #layer-rail,
+    #flight-recorder,
+    #impact-board,
+    #analysis-dock,
+    #hint-chips,
+    #storm-tag,
+    #city-markers,
+    #city-detail,
+    #point-probe
+  ),
+#app:has(#storm-view:not([hidden]))
+  :is(#storm-tag, #city-markers, #hint-chips, #flight-recorder, #layer-rail) * {
+  visibility: hidden;
+}
+
+/* The view is bright, so the disclaimer needs a solid plate to stay readable. */
+#app:has(#storm-view:not([hidden])) #guidance-chip {
+  color: var(--text-hi);
+  background: var(--panel-glass);
+  opacity: 1;
+}
+
+#storm-view-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#storm-view-canvas:active {
+  cursor: grabbing;
+}
+
+#storm-view-canvas:focus-visible {
+  outline: 1px solid var(--ui-accent);
+  outline-offset: -2px;
+}
+
+#storm-view-message {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  max-width: min(420px, calc(100% - 32px));
+  margin: 0;
+  padding: 10px 14px;
+  color: var(--text-hi);
+  font-size: 13px;
+  line-height: 1.4;
+  background: var(--panel-glass);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-panel);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+#storm-view-message[hidden] {
+  display: none;
+}
+
+#storm-view-bar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  max-width: calc(100% - 32px);
+}
+
+#storm-view-caption {
+  margin: 0;
+  padding: 5px 11px;
+  color: var(--text-hi);
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
+  background: var(--panel-glass);
+  border-radius: 99px;
+}
+
+#storm-view-caption:empty {
+  display: none;
+}
+
+#storm-view-controls {
+  display: flex;
+  padding: 2px;
+  background: var(--panel-glass);
+  border: 1px solid var(--panel-edge);
+  border-radius: 99px;
+}
+
+#app #storm-view-controls button {
+  min-height: 30px;
+  padding: 0 13px;
+  color: var(--text-hi);
+  font: 600 12px/1 var(--sans);
+  background: transparent;
+  border: 0;
+  border-radius: 99px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#app #storm-view-controls button[aria-pressed='true'],
+#app #storm-view-controls button:hover:not(:disabled) {
+  color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 11%, transparent);
+}
+
+#app #storm-view-controls button:focus-visible {
+  outline: 1px solid var(--ui-accent);
+  outline-offset: -2px;
+}
+
+#app #storm-view-controls button:disabled {
+  color: var(--text-dim);
+  cursor: default;
+}
+
+@media (max-width: 920px) {
+  #storm-view-bar {
+    top: 10px;
+    left: 16px;
+    align-items: center;
+  }
+
+  #storm-view-caption {
+    border-radius: var(--radius-panel);
+  }
+
+  #app #storm-view-controls button {
+    min-height: 44px;
+  }
+}
+
 #app #flight-recorder {
   right: auto;
   bottom: 96px;

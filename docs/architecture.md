@@ -210,6 +210,7 @@ Notes verified in code:
 | `ui.ts` | The UI brain: loading/demo/idle captions, spawn intent, epitaphs, month re-spawn, slow-mo pacing (`timescaleHoursPerSec`), flight-tape view, and the windy-grade chrome — bottom timeline bar (category-gradient scrubber via `timeline-gradient.ts`, age-positioned category milestones, live wind/pressure cluster), storm tag pinned to the vortex eye (`storm-tag.ts` copy), catalogue icons mounted on the layer rail. Pure presentation + intent; never touches WebGL or physics. | `UiController`, `StormTagView`, `epitaph`, `deathReasonPhrase` |
 | `timeline-gradient.ts` | Pure: flight-recorder intensity frames in, hard-stop `linear-gradient(90deg, …)` string out — paints the bottom timeline scrubber category-by-category (discrete stops at category boundaries, no blending). | `categoryGradientCss` |
 | `storm-tag.ts` | Pure copy for the map chip pinned to the simulated eye: two compact lines (NAME · kt / category · trend · hPa), trend classified from instantaneous kt/h, category vocabulary from the shared SSHS table. DOM anchoring/positioning lives in `ui.ts`. | `formatStormTag`, `StormTagInput`, `StormTagCopy` |
+| `storm-view-scene.ts` | Pure: one storm state in, 3D-view shader numbers out, plus the orbit-camera maths. Presentation only; never read by sim, recorded output or calibration. | `stormViewScene`, `cameraBasis`, `presetCamera` |
 | `tap-gesture.ts` | Distinguishes an intentional map tap from drag/pinch input. | `TapGesture` |
 | `performance.ts` | Deterministic render budgets from observable device traits; backing resolution, particle counts, and a compact-chrome flag adapt — never physics. | `chooseRenderProfile`, `RenderProfile` |
 | `style.css` | The windy-grade glass chrome (panel material, icon rail, hint chips, timeline bar, storm-tag chip); colours and radii come from CSS vars injected by `tokens.ts`. | (stylesheet) |
@@ -237,6 +238,8 @@ Notes verified in code:
 | `track.ts` | Live storm track + intensity halo on the 2D overlay; the prefers-reduced-motion stand-in for the particle swarm; aftermath fade. | `TrackLayer` |
 | `ghosts.ts` | Historic IBTrACS ghost tracks on the 2D overlay: faint, static, drawn below the live track. | `GhostLayer` |
 | `ensemble.ts` (render/) | Ensemble overlay on the 2D overlay, between ghosts and the live track: perturbation-frequency grid, percentile envelope ribbon (default), member spaghetti on demand. Geometry arrives precomputed; the layer only re-projects per frame. | `EnsembleLayer` |
+| `storm-view.ts` | 3D storm view: orbitable volumetric close-up over the map frame. Private canvas + WebGL2 context, compiled on first open; adaptive resolution, temporal accumulation, own input. Reads `StormViewScene` only and feeds nothing back. | `StormView` |
+| `storm-view-shader.ts` | GLSL for that view: tiling 3D cloud noise, the analytic cyclone cloud field ported from Sayl, sea/terrain, lighting. | `STORM_VIEW_FS`, `STORM_VIEW_NOISE_FS` |
 | `cloud-noise.ts` | Deterministic tileable multiscale value noise for simulated clouds. | `cloudNoiseBytes` |
 
 ## Key contracts

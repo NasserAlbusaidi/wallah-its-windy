@@ -96,6 +96,13 @@ const RAW: readonly RawToken[] = [
   { key: 'precip2', cssVar: '--precip-2', rgb: [62, 186, 130], a: 1 },
   { key: 'precip3', cssVar: '--precip-3', rgb: [240, 208, 74], a: 1 },
   { key: 'precip4', cssVar: '--precip-4', rgb: [201, 79, 157], a: 1 },
+  // 3D storm view: illustrative daylight, sea and land. Never a data scale.
+  { key: 'stormViewSun', cssVar: '--storm-view-sun', rgb: [255, 236, 210], a: 1 },
+  { key: 'stormViewZenith', cssVar: '--storm-view-zenith', rgb: [48, 88, 142], a: 1 },
+  { key: 'stormViewHorizon', cssVar: '--storm-view-horizon', rgb: [148, 178, 202], a: 1 },
+  { key: 'stormViewSea', cssVar: '--storm-view-sea', rgb: [10, 44, 66], a: 1 },
+  { key: 'stormViewLand', cssVar: '--storm-view-land', rgb: [158, 130, 98], a: 1 },
+  { key: 'stormViewHighland', cssVar: '--storm-view-highland', rgb: [112, 92, 78], a: 1 },
   // Saffir–Simpson category ramp — the standard tracker palette every storm map
   // uses (TD blue .. Cat-5 red), so the category of a track segment or chip is
   // readable on sight. Consumed by category.ts, track.ts, and the chip CSS.
